@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数秘鑑定 ✦ あなたの魂の数字</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Cinzel:wght@400;600&display=swap');
+
+    :root {
+      --gold: #d4a853;
+      --gold-light: #f0cc7a;
+      --purple-deep: #1a0a2e;
+      --purple-mid: #2d1b4e;
+      --purple-soft: #4a2d7a;
+      --indigo: #3d2266;
+      --white: #f8f3ff;
+      --text-light: #e8d5ff;
+      --text-muted: #b899e8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Serif JP', serif;
+      background: var(--purple-deep);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* === 星空背景 === */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .stars::before, .stars::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 50% 15%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 85% 80%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(2px 2px at 20% 80%, rgba(212,168,83,0.6) 0%, transparent 100%),
+        radial-gradient(2px 2px at 60% 90%, rgba(212,168,83,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 10%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 40% 35%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 75% 65%, rgba(255,255,255,0.7) 0%, transparent 100%);
+    }
+    .stars::after {
+      background-image:
+        radial-gradient(1px 1px at 15% 45%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 35% 25%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 55%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 80% 30%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(2px 2px at 5% 70%, rgba(212,168,83,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 65% 75%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 45% 85%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 25% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(2px 2px at 92% 50%, rgba(212,168,83,0.4) 0%, transparent 100%);
+    }
+
+    /* === レイアウト === */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* === ヘッダー === */
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .header-ornament {
+      font-size: 2rem;
+      color: var(--gold);
+      letter-spacing: 1rem;
+      margin-bottom: 16px;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    header h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.6rem, 5vw, 2.6rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), #c8963e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 0.15em;
+      line-height: 1.4;
+    }
+    header .subtitle {
+      margin-top: 12px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px auto;
+      max-width: 320px;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .divider span { color: var(--gold); font-size: 1.2rem; }
+
+    /* === フォームカード === */
+    .card {
+      background: linear-gradient(135deg, rgba(45,27,78,0.9), rgba(26,10,46,0.95));
+      border: 1px solid rgba(212,168,83,0.3);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(212,168,83,0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .form-section {
+      margin-bottom: 32px;
+    }
+    .form-label {
+      display: block;
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      margin-bottom: 10px;
+    }
+    .input-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .input-group input[type="number"] {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(212,168,83,0.3);
+      border-radius: 10px;
+      color: var(--white);
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.1rem;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      -moz-appearance: textfield;
+    }
+    .input-group input[type="number"]::-webkit-inner-spin-button,
+    .input-group input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+    .input-group input[type="number"]:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212,168,83,0.15);
+    }
+    .input-group input[type="number"]::placeholder { color: rgba(255,255,255,0.25); }
+    #inp-year { width: 120px; }
+    #inp-month, #inp-day { width: 80px; }
+
+    .input-name {
+      width: 100%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(212,168,83,0.3);
+      border-radius: 10px;
+      color: var(--white);
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.1rem;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .input-name:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212,168,83,0.15);
+    }
+    .input-name::placeholder { color: rgba(255,255,255,0.25); }
+
+    .btn-divine {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9, #4c1d95);
+      border: 1px solid rgba(212,168,83,0.5);
+      border-radius: 12px;
+      color: var(--white);
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-divine::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(212,168,83,0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn-divine:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(109,40,217,0.5); }
+    .btn-divine:hover::before { opacity: 1; }
+    .btn-divine:active { transform: translateY(0); }
+
+    /* === 結果 === */
+    #result { display: none; margin-top: 40px; }
+    #result.visible { display: block; animation: fadeInUp 0.6s ease; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .result-name {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      margin-bottom: 4px;
+    }
+    .number-display {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(4rem, 15vw, 6rem);
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      filter: drop-shadow(0 0 20px rgba(212,168,83,0.4));
+      animation: glow 3s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0%, 100% { filter: drop-shadow(0 0 20px rgba(212,168,83,0.4)); }
+      50% { filter: drop-shadow(0 0 35px rgba(212,168,83,0.7)); }
+    }
+    .number-title {
+      font-size: 1.3rem;
+      color: var(--gold-light);
+      letter-spacing: 0.2em;
+      margin-top: 8px;
+    }
+
+    /* === サブ数字 === */
+    .sub-numbers {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      justify-content: center;
+    }
+    .sub-number-chip {
+      background: rgba(212,168,83,0.1);
+      border: 1px solid rgba(212,168,83,0.3);
+      border-radius: 30px;
+      padding: 8px 20px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .sub-number-chip strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      color: var(--gold-light);
+    }
+
+    /* === タブ === */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      background: transparent;
+      border: none;
+      border-radius: 9px;
+      color: var(--text-muted);
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 0.05em;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(109,40,217,0.7), rgba(76,29,149,0.9));
+      color: var(--white);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* === コンテンツブロック === */
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeInUp 0.4s ease; }
+
+    .reading-block {
+      margin-bottom: 24px;
+    }
+    .reading-block h3 {
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .reading-block h3::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(212,168,83,0.4), transparent);
+    }
+    .reading-block p {
+      color: var(--text-light);
+      line-height: 1.9;
+      font-size: 0.95rem;
+      font-weight: 300;
+    }
+
+    .keyword-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .keyword {
+      background: rgba(212,168,83,0.12);
+      border: 1px solid rgba(212,168,83,0.25);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+    }
+
+    .trait-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .trait-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(212,168,83,0.15);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .trait-card .trait-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+    .trait-card .trait-value {
+      color: var(--text-light);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    /* === 注意書き === */
+    .disclaimer {
+      text-align: center;
+      color: rgba(184,153,232,0.5);
+      font-size: 0.75rem;
+      margin-top: 48px;
+      line-height: 1.8;
+    }
+
+    /* === スマホ対応 === */
+
+    /* iOSでの入力ズーム防止 */
+    .input-group input[type="number"],
+    .input-name {
+      font-size: 16px;
+    }
+
+    /* タップ時のハイライト除去 */
+    .btn-divine, .tab-btn {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 28px 14px 60px; }
+
+      header { margin-bottom: 32px; }
+      .header-ornament { font-size: 1.4rem; letter-spacing: 0.5rem; }
+      header .subtitle { font-size: 0.8rem; letter-spacing: 0.12em; }
+
+      .card { padding: 20px 16px; border-radius: 16px; }
+      .form-section { margin-bottom: 20px; }
+      .form-label { font-size: 0.8rem; letter-spacing: 0.12em; }
+
+      /* 年月日入力を1行に収める */
+      .input-group { gap: 6px; align-items: center; flex-wrap: nowrap; }
+      .input-group input[type="number"] { padding: 12px 10px; }
+      #inp-year { width: 88px; }
+      #inp-month, #inp-day { width: 60px; }
+      .input-group span { font-size: 0.85rem; white-space: nowrap; }
+
+      /* ボタン */
+      .btn-divine {
+        padding: 18px;
+        font-size: 0.95rem;
+        letter-spacing: 0.12em;
+        min-height: 56px;
+      }
+
+      /* 結果 */
+      #result { margin-top: 28px; }
+      .number-title { font-size: 1.05rem; letter-spacing: 0.1em; }
+      .result-name { font-size: 0.82rem; letter-spacing: 0.1em; }
+
+      /* サブ数字チップ */
+      .sub-numbers { gap: 8px; }
+      .sub-number-chip { padding: 7px 14px; font-size: 0.78rem; border-radius: 20px; }
+      .sub-number-chip strong { font-size: 1.1rem; }
+
+      /* タブ */
+      .tabs { gap: 3px; padding: 3px; }
+      .tab-btn {
+        font-size: 0.68rem;
+        padding: 10px 3px;
+        min-height: 52px;
+        letter-spacing: 0.02em;
+      }
+
+      /* コンテンツ */
+      .reading-block { margin-bottom: 20px; }
+      .reading-block h3 { font-size: 0.72rem; letter-spacing: 0.15em; }
+      .reading-block p { font-size: 0.88rem; line-height: 1.85; }
+
+      .trait-grid { grid-template-columns: 1fr; }
+      .trait-card { padding: 12px; }
+
+      .disclaimer { font-size: 0.7rem; margin-top: 36px; }
+    }
+
+    @media (max-width: 360px) {
+      #inp-year { width: 80px; }
+      #inp-month, #inp-day { width: 54px; }
+      .tab-btn { font-size: 0.62rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <div class="container">
+    <!-- ヘッダー -->
+    <header>
+      <div class="header-ornament">✦ ✧ ✦</div>
+      <h1>魂の数秘鑑定</h1>
+      <p class="subtitle">Soul Numerology Reading</p>
+      <div class="divider"><span>✦</span></div>
+      <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.8;">
+        生年月日から導き出される「魂の数字」があなたの<br>本質・使命・人生のテーマを映し出します
+      </p>
+    </header>
+
+    <!-- 入力フォーム -->
+    <div class="card">
+      <div class="form-section">
+        <label class="form-label">✦ 下の名前（ローマ字）</label>
+        <input type="text" class="input-name" id="inp-name" placeholder="例：HANAKO" style="text-transform:uppercase;" />
+        <div style="margin-top:6px; color:var(--text-muted); font-size:0.78rem; letter-spacing:0.05em;">
+          ヘブライ数字に変換し全桁加算します（例：HANAKO → H=8, A=1, N=14, A=1, K=11, O=15 → 合計数字）
+        </div>
+      </div>
+
+      <div class="form-section">
+        <label class="form-label">✦ 生年月日</label>
+        <div class="input-group">
+          <input type="number" id="inp-year" placeholder="1990" min="1900" max="2100" />
+          <span style="line-height: 46px; color: var(--text-muted);">年</span>
+          <input type="number" id="inp-month" placeholder="3" min="1" max="12" />
+          <span style="line-height: 46px; color: var(--text-muted);">月</span>
+          <input type="number" id="inp-day" placeholder="15" min="1" max="31" />
+          <span style="line-height: 46px; color: var(--text-muted);">日</span>
+        </div>
+      </div>
+
+      <button class="btn-divine" onclick="divine()">✦ 鑑　定　す　る ✦</button>
+    </div>
+
+    <!-- 結果 -->
+    <div id="result">
+      <div class="card">
+        <!-- 数字表示 -->
+        <div class="result-header">
+          <div class="result-name" id="res-name"></div>
+          <div class="number-display" id="res-number"></div>
+          <div class="number-title" id="res-title"></div>
+        </div>
+
+        <div class="divider"><span>✦</span></div>
+
+        <!-- サブ数字 -->
+        <div class="sub-numbers" id="sub-numbers"></div>
+
+        <!-- タブ -->
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('hazuki', this)">はづき虹映<br>数秘術</button>
+          <button class="tab-btn" onclick="switchTab('tama', this)">魂ちゃん<br>数秘術</button>
+          <button class="tab-btn" onclick="switchTab('love', this)">恋愛・<br>人間関係</button>
+          <button class="tab-btn" onclick="switchTab('career', this)">仕事・<br>才能</button>
+        </div>
+
+        <div class="tab-content active" id="tab-hazuki"></div>
+        <div class="tab-content" id="tab-tama"></div>
+        <div class="tab-content" id="tab-love"></div>
+        <div class="tab-content" id="tab-career"></div>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      この鑑定はエンターテインメントを目的としており、<br>
+      はづき虹映先生・魂ちゃんの数秘術の考え方を参考に作成しています。<br>
+      人生の重要な決断は、ご自身の判断と専門家へのご相談をお勧めします。
+    </p>
+  </div>
+
+  <script>
+    // =====================================
+    //  数秘データベース
+    // =====================================
+    const NUMEROLOGY = {
+      1: {
+        title: "太陽の数字 ☀️",
+        symbol: "☀",
+        color: "#ffd700",
+        keywords: ["リーダーシップ","独立心","開拓者","個性","勇気","先駆者","創始","自立"],
+        hazuki: {
+          essence: "あなたは「1」の魂を持つ、宇宙で最初の光＝太陽のエネルギーです。はづき虹映の数秘術では、1は「すべての始まり」を象徴します。あなたには他の人が持ちえない強烈な個性と、自分だけの道を切り開く力があります。",
+          mission: "あなたの使命は「自分らしく輝き、その光で周りを照らすこと」。人の後をついていくよりも、自分が旗手となって先頭に立つとき、もっとも力を発揮します。誰かのコピーになろうとする必要はありません——あなたはオリジナルそのものです。",
+          shadow: "1の影の部分は「頑固さ」と「孤立」です。強い自我ゆえに、人の意見を聞けなくなることがあります。「自分だけが正しい」という思い込みに気をつけて。リーダーシップと独裁は紙一重。人を導くためには、まず人の話に耳を傾けることが必要です。",
+          theme: "独立と自立。自分の力で人生を切り開いていく。"
+        },
+        tama: {
+          essence: "魂ちゃん数秘術では、1は「魂の旅の始まりを選んだ勇気ある魂」。あなたは今世、誰も歩いていない道を切り拓くために生まれてきました。その孤独さえも、あなたの強さに変わります。",
+          gift: "あなたの魂が持つ最大の贈り物は「創始のエネルギー」です。ゼロから何かを生み出す力、前例のないことを始める勇気——これはすべての魂の中でもっとも希少な才能のひとつです。",
+          lesson: "今世最大の学びは「つながること」。強くて独立したあなたが、人に頼ることを覚えたとき、あなたの魂は一段階深く成熟します。孤高の美しさと、つながりの温もり——その両方を知ることがあなたの魂の課題です。",
+          past: "前世では孤独な旅人か、一人で大きな使命を背負った指導者だったかもしれません。今世は、その孤独な魂が「仲間と共に創る喜び」を学びにきています。"
+        },
+        love: {
+          style: "恋愛では情熱的で積極的。好きな人にはまっすぐアプローチします。対等なパートナーシップを求め、依存や束縛は苦手。自立した者同士の愛を育みます。",
+          best: "3・5・6番と相性が良く、互いの個性を尊重し合えます。特に3番は1の独創性をさらに輝かせてくれる存在。",
+          challenge: "2番や4番とは価値観のズレが生じやすい。慎重な相手を「遅い」と感じてしまうことも。相手のペースを尊重する練習が必要です。",
+          advice: "パートナーに「私についてこい」ではなく「一緒に行こう」と言えるようになると、愛がもっと深まります。"
+        },
+        career: {
+          talent: "リーダーシップ、開拓、起業、独立した仕事が天職。人の下で働くよりも、自分でビジョンを描き実行することで才能が開花します。",
+          suitable: "起業家、経営者、フリーランス、パイオニア的な仕事、スポーツ選手、アーティスト",
+          money: "お金に対しては大胆な行動派。大きな挑戦ができる反面、計画性を持つことで財運がより安定します。",
+          timing: "1年目・10年目・28年目に大きな転機が訪れやすい。"
+        }
+      },
+      2: {
+        title: "月の数字 🌙",
+        symbol: "☽",
+        keywords: ["協調性","直感","共感力","平和","サポート","感受性","橋渡し","繊細"],
+        hazuki: {
+          essence: "あなたは「2」の魂を持つ、月のエネルギーです。はづき虹映の数秘術では、2は「調和と協調」の数字。あなたには、人の気持ちを瞬時に読み取る卓越した感受性と、場の空気を穏やかに整える力があります。",
+          mission: "あなたの使命は「人と人の間に立ち、愛と理解の橋を架けること」。表立って目立つよりも、裏方でチームを支える役割のとき、もっとも輝きます。あなたがいることで、その場所の雰囲気が柔らかくなります。",
+          shadow: "2の影は「自己犠牲」と「優柔不断」。人に合わせすぎて、自分を失ってしまうことがあります。また、傷つくことを恐れるあまり、大切な決断を先延ばしにしてしまうことも。「ノー」と言う勇気が、あなたを守ります。",
+          theme: "協調と調和。人との関わりの中で自分を磨いていく。"
+        },
+        tama: {
+          essence: "魂ちゃん数秘術では、2は「愛を受け取ることを学ぶ魂」。あなたは与えることの喜びを知っていますが、今世の学びは「受け取ること」——愛される自分を許すことです。",
+          gift: "あなたの魂の贈り物は「神聖な感受性」。目に見えない微細なエネルギーを感じ取る能力、場の波動を整える力、これは2番にしか持てない特別な才能です。",
+          lesson: "「自分も大切にしていい」という許可を自分に出すことが、今世最大の学び。他人への優しさの一部を、自分自身に向けてください。",
+          past: "前世では献身的な奉仕者、看護師、修道女だったかもしれません。今世は、その慈愛の精神を持ちながら、自分自身を愛することを学んでいます。"
+        },
+        love: {
+          style: "恋愛では細やかな気遣いと深い愛情で相手を包みます。相手の気持ちに敏感で、喜ばせることが大好き。ただし、尽くしすぎて疲弊しないよう注意。",
+          best: "8・6・9番と深い絆を結べます。特に8番はあなたの繊細さを守り、あなたは8番に人間的な温もりを与えます。",
+          challenge: "1番や5番とは速度感が合いにくい。相手の強引さに傷つきやすいので、最初から自分の気持ちを伝える練習を。",
+          advice: "「嫌われたくない」という恐れから行動するのをやめたとき、本当の愛が引き寄せられます。"
+        },
+        career: {
+          talent: "サポート、調整、カウンセリング、チームワークが発揮できる仕事が天職。縁の下の力持ちとして輝きます。",
+          suitable: "カウンセラー、外交官、看護師、秘書、コーディネーター、ソーシャルワーカー、受付",
+          money: "堅実でコツコツ型。派手な投機より、安定した資産形成が向いています。",
+          timing: "2年目・11年目・20年目に転機が訪れやすい。"
+        }
+      },
+      3: {
+        title: "木星の数字 ✨",
+        symbol: "✦",
+        keywords: ["創造性","表現力","喜び","コミュニケーション","明るさ","アート","楽観","魅力"],
+        hazuki: {
+          essence: "あなたは「3」の魂を持つ、木星エネルギーの表現者です。はづき虹映の数秘術では、3は「喜びと創造と表現」の数字。あなたの笑顔と言葉は人の心を温め、あなたの創造力は世界に色を加えます。",
+          mission: "あなたの使命は「世界に喜びを届けること」。表現すること、笑うこと、創ること——これがあなたの天命です。あなたが楽しんでいる姿そのものが、周りへの最大の贡献になります。",
+          shadow: "3の影は「散漫さ」と「表面性」。楽しいことには没頭できますが、つらいことから逃げてしまう傾向が。感情的な深みを避けたり、軽い言葉で人を傷つけてしまうこともあります。",
+          theme: "創造と表現。自分の感性を世界に解き放つ。"
+        },
+        tama: {
+          essence: "魂ちゃん数秘術では、3は「喜びを創ることを使命とした魂」。あなたの魂は何万回もの転生の中で、芸術や表現の喜びを経験してきました。今世はその才能を、もっと深く、もっと本質的に世界に届ける番です。",
+          gift: "あなたの魂の贈り物は「喜びのエネルギー」。あなたが本当に楽しんで創り出すものには、見る人・聞く人の魂を震わせる波動が宿ります。",
+          lesson: "今世の学びは「深さ」。広く浅く楽しむのではなく、一つのことに魂を込める体験が、あなたの表現をさらに輝かせます。",
+          past: "前世では吟遊詩人、宮廷芸術家、道化師——人々に喜びをもたらす存在だったかもしれません。"
+        },
+        love: {
+          style: "恋愛では明るく陽気、魅力あふれるパートナー。トークで相手を虜にします。ただし、飽きやすく自由を求める面も。相手を楽しませることが愛情表現。",
+          best: "1・5・9番と相性抜群。特に9番はあなたの才能を深化させてくれる恩師のような存在。",
+          challenge: "4番や2番とのペース感のズレ。真面目な相手を「重い」と感じることも。相手の安定したエネルギーが実はあなたの支えになっていることに気づいて。",
+          advice: "「好き」という気持ちを、言葉だけでなく行動でも示してみて。言葉の魔術師のあなたには、言葉が軽く見られやすいという逆説があります。"
+        },
+        career: {
+          talent: "表現・創造・コミュニケーションで才能が開花。人を楽しませることが仕事になると最高のパフォーマンスを発揮。",
+          suitable: "アーティスト、俳優、ライター、デザイナー、教師、インフルエンサー、広報、エンターテイナー",
+          money: "お金の出入りが激しい傾向。楽しいことにはパッと使ってしまいます。創造性がお金に直結する仕事が吉。",
+          timing: "3年目・12年目・21年目に才能が開花する転機。"
+        }
+      },
+      4: {
+        title: "土星の数字 🏛️",
+        symbol: "◆",
+        keywords: ["安定","誠実","努力","責任感","実直","建設","秩序","忍耐"],
+        hazuki: {
+          essence: "あなたは「4」の魂を持つ、大地のエネルギーです。はづき虹映の数秘術では、4は「安定と建設」の数字。あなたには、地道な努力を積み重ね、確かなものを築き上げる揺るぎない力があります。",
+          mission: "あなたの使命は「確かな土台を作ること」。コツコツと積み上げた実績、誠実に築いた信頼——これがあなたの最大の財産になります。派手さはなくとも、あなたが作るものは時代を超えて残ります。",
+          shadow: "4の影は「頑固さ」と「変化への抵抗」。一度決めたことを変えられず、新しいことへの適応が遅くなることも。「完璧主義」が自分も周りも苦しめてしまう場合があります。",
+          theme: "建設と安定。一歩一歩着実に歩むことで、不滅の価値を創る。"
+        },
+        tama: {
+          essence: "魂ちゃん数秘術では、4は「物質世界に神聖な秩序をもたらす魂」。あなたの魂は天界の設計図を持ってこの地上に降りてきました。その設計図を現実の形にしていくのが、あなたの魂の使命です。",
+          gift: "あなたの魂の贈り物は「現実化の力」。抽象的なビジョンを、誰もが手で触れられる形にする能力。これはどの魂にも備わっているわけではない、貴重な才能です。",
+          lesson: "今世の学びは「柔軟性と受容」。完璧を求めるあなたが、不完全なものの中にある美しさを見つけたとき、魂が大きく解放されます。",
+          past: "前世では職人、建築家、農民——大地とともに生きた魂だったかもしれません。その記憶が今世の「安定への欲求」として現れています。"
+        },
+        love: {
+          style: "恋愛では誠実で一途なパートナー。一度好きになったら深く愛します。安心感と信頼が恋愛の基盤。派手なアピールは苦手でも、じわじわと相手の心に根ざしていきます。",
+          best: "2・6・8番と深く安定した愛を育めます。特に2番の繊細さとあなたの安定感は最高のコンビネーション。",
+          challenge: "3番や5番の自由奔放さに振り回されることも。変化を楽しむ相手から、「変わること」の喜びを教わるチャンスです。",
+          advice: "「計画通りに愛せない」こともある。たまには予定を捨てて、感情のままに行動してみて。"
+        },
+        career: {
+          talent: "コツコツと積み上げる仕事、精密さが求められる仕事、管理・運営で才能発揮。長期的なプロジェクトで真価が現れます。",
+          suitable: "会計士、エンジニア、建築家、職人、管理職、公務員、医師、研究者",
+          money: "財運は堅実型。コツコツ貯めて確実に増やすスタイル。衝動的な投資は禁物、長期積立が最適。",
+          timing: "4年目・13年目・22年目に大きな実りが訪れる。"
+        }
+      },
+      5: {
+        title: "水星の数字 🌊",
+        symbol: "☿",
+        keywords: ["自由","変化","冒険","多才","好奇心","旅","コミュニケーション","革新"],
+        hazuki: {
+          essence: "あなたは「5」の魂を持つ、風のエネルギーです。はづき虹映の数秘術では、5は「自由と変化と冒険」の数字。あなたには、どんな状況にも適応できる柔軟性と、新しい地平を切り開く探求心があります。",
+          mission: "あなたの使命は「経験を通じて世界を広げること」。旅すること、学ぶこと、変化すること——これがあなたの魂の呼び声です。一か所に留まることより、さまざまな経験を通じて豊かさを広げていくのがあなたの道。",
+          shadow: "5の影は「無責任さ」と「逃避」。新しいことに飛びついては中途半端になる、不快なことから逃げ出してしまう傾向があります。「自由」と「無責任」の違いを見極めることが課題です。",
+          theme: "変化と自由。経験の幅を広げることで魂が成長する。"
+        },
+        tama: {
+          essence: "魂ちゃん数秘術では、5は「多次元の経験を一生に凝縮してきた魂」。あなたの魂は何千もの経験をこの一生に詰め込んで来ました。飽きやすいのは当然——あなたの魂はそれだけ多くを学ぼうとしているのです。",
+          gift: "あなたの魂の贈り物は「適応力と変容力」。どんな環境でも生き延び、変化の中に喜びを見つける力。これは今の時代にもっとも必要とされる魂の力のひとつです。",
+          lesson: "今世の学びは「一つを深めること」。多くを求めるあなたが、一つのことに「根を張る」体験をしたとき、これまでの経験がすべてつながって大きな花を咲かせます。",
+          past: "前世では旅人、探検家、貿易商——世界を飛び回った魂かもしれません。その放浪の記憶が、今世の「自由への渇望」として現れています。"
+        },
+        love: {
+          style: "恋愛では刺激と新しさを求めます。ルーティンな関係は退屈に感じてしまうことも。好奇心旺盛で、相手の新しい面を発見するたびに愛が深まるタイプ。",
+          best: "1・3・7番と化学反応が起きやすい。特に7番の深さと5番の広さが合わさると、互いに最高の刺激を与え合えます。",
+          challenge: "4番や2番の安定重視な姿勢との摩擦。「同じ毎日」に価値を見出す相手から、「安定の中の豊かさ」を学べます。",
+          advice: "「飽きた」と感じたとき、それは相手ではなく自分自身の問題かもしれません。変化を求める前に、今ある関係の新しい側面を探してみて。"
+        },
+        career: {
+          talent: "変化があり、人や情報と関わる仕事が最適。マルチタスクと臨機応変な対応力が武器。一つの仕事より複数のプロジェクトを動かす方が力を発揮。",
+          suitable: "営業、旅行・観光業、メディア、翻訳家、コンサルタント、起業家、フリーランサー",
+          money: "入ってきた分は使ってしまうタイプ。副業・複数収入源が財運を安定させます。",
+          timing: "5年目・14年目・23年目に大きな変化と飛躍のチャンス。"
+        }
+      },
+      6: {
+        title: "金星の数字 💜",
+        symbol: "♀",
+        keywords: ["愛","美","調和","奉仕","家族","責任","癒し","完璧主義"],
+        hazuki: {
+          essence: "あなたは「6」の魂を持つ、金星の愛エネルギーです。はづき虹映の数秘術では、6は「愛と美と調和」の数字。あなたには、人を愛し育てる深い慈愛と、美しいものへの鋭い感性が宿っています。",
+          mission: "あなたの使命は「愛で世界を癒すこと」。家庭、コミュニティ、職場——あなたがいるだけで、その場所が暖かくなります。愛情深いケアと、美しさを創り出す力があなたの天命です。",
+          shadow: "6の影は「過干渉」と「犠牲的奉仕」。愛するがゆえに、相手をコントロールしようとしてしまうことがあります。また、完璧主義が自分も相手も追い詰めることも。",
+          theme: "愛と奉仕。美しいものを守り、育て、広めていく。"
+        },
+        tama: {
+          essence: "魂ちゃん数秘術では、6は「無条件の愛を体現しに来た魂」。あなたの魂は、愛することの意味を宇宙の深いレベルで理解しています。今世はその愛を、恐れや見返りへの期待なく、純粋に表現することを学んでいます。",
+          gift: "あなたの魂の贈り物は「癒しのエネルギー」。あなたの存在そのものが、周囲の傷を癒す波動を持っています。これは選ばれた魂だけが持つ、神聖な才能です。",
+          lesson: "今世の学びは「自分を愛すること」。他者への愛情が深い6番は、実は自己愛が最も必要な魂。自分を満たすことなしに、真の奉仕はできません。",
+          past: "前世では母、聖職者、癒し手——誰かを守り続けた魂だったかもしれません。今世は、その愛をさらに広げながら、自分への愛も育てていきます。"
+        },
+        love: {
+          style: "恋愛では深く献身的なパートナー。愛する人のためなら何でもします。相手の幸せが自分の喜び。ただし、期待が裏切られたときの傷は深い。",
+          best: "2・9・3番と深い愛の絆が生まれます。特に9番はあなたの愛の深さを正しく評価してくれる存在。",
+          challenge: "5番や1番の自由な在り方との衝突。束縛と感じる相手に、もっと自由を与えてみると関係が好転します。",
+          advice: "「愛しているから」ではなく「愛されたいから」で行動していないか、立ち止まって見つめ直してみて。"
+        },
+        career: {
+          talent: "人を癒す・育てる・美を創る仕事で最大の才能を発揮。チームの調和を保つ力も傑出しています。",
+          suitable: "看護師、保育士、教師、カウンセラー、デザイナー、美容師、社会福祉士、シェフ",
+          money: "愛する人のためにはお金を惜しまない傾向。家族や大切な人への投資が結果的に豊かさを引き寄せます。",
+          timing: "6年目・15年目・33年目に愛と豊かさが開花する。"
+        }
+      },
+      7: {
+        title: "海王星の数字 🔮",
+        symbol: "♆",
+        keywords: ["探求","分析","精神性","直感","孤独","哲学","神秘","完璧"],
+        hazuki: {
+          essence: "あなたは「7」の魂を持つ、深海のエネルギーです。はづき虹映の数秘術では、7は「探求と精神性と真実」の数字。あなたには、表面の奥に潜む真理を見抜く洞察力と、答えを求め続ける哲学者の魂があります。",
+          mission: "あなたの使命は「真理を探求し、知恵として世界に分かち合うこと」。一人で深く考える時間は、あなたにとって無駄ではなく、使命への準備の時間です。",
+          shadow: "7の影は「孤立主義」と「疑心暗鬼」。完璧な答えを求めるあまり、永遠に動き出せないことも。人を信じることへの怖れが、孤独を深めてしまうことがあります。",
+          theme: "探求と真実。内なる世界を深めることで、外の世界を照らす。"
+        },
+        tama: {
+          essence: "魂ちゃん数秘術では、7は「宇宙の図書館から情報を持ち帰った魂」。あなたの魂は今世、高次元の知識を人間の言語に翻訳するという壮大な使命を持っています。",
+          gift: "あなたの魂の贈り物は「宇宙的な洞察力」。瞑想、夢、直感を通じて、他の誰も受け取れない情報にアクセスできます。これはシャーマン・霊能者・神秘家の系譜に連なる魂の力です。",
+          lesson: "今世の学びは「信頼」。頭でわかることと、心で信じることの間にある溝を埋めていくことがあなたの課題。完璧な証拠がなくても、前へ進める信頼の力を育てて。",
+          past: "前世では賢者、僧侶、錬金術師——見えない世界と関わってきた魂かもしれません。"
+        },
+        love: {
+          style: "恋愛では少数深化型。たくさんの人より、一人の相手と魂のレベルでつながることを求めます。知的な刺激と精神的な共鳴が恋の始まり。",
+          best: "2・5・9番と深い精神的なつながりが生まれます。特に2番の共感力があなたの心の扉を開けます。",
+          challenge: "3番や8番の外向きなエネルギーとは価値観のズレを感じることも。あなたの内面世界を理解しようとしてくれる相手かどうかが、最初の見極めポイント。",
+          advice: "完璧な相手を探しているうちに、素晴らしい出会いを逃してしまうことがあります。「100点の人」より「一緒に成長できる人」を選んで。"
+        },
+        career: {
+          talent: "分析・研究・スピリチュアルな分野で天才的な力を発揮。一人で深く掘り下げる仕事が適しています。",
+          suitable: "研究者、分析家、哲学者、心理士、占い師、プログラマー、作家、科学者",
+          money: "物質的な豊かさより精神的な豊かさを優先するタイプ。スキルと知識が最終的にお金になるパターン。",
+          timing: "7年目・16年目・25年目に真の使命に気づく転機。"
+        }
+      },
+      8: {
+        title: "冥王星の数字 👑",
+        symbol: "♇",
+        keywords: ["成功","力","豊かさ","支配","権威","目標志向","実業","カルマ"],
+        hazuki: {
+          essence: "あなたは「8」の魂を持つ、力と豊かさのエネルギーです。はづき虹映の数秘術では、8は「成功と豊かさと力」の数字。あなたには、目標を設定して達成する強い意志と、物質世界で大きな成果を出すビジョンがあります。",
+          mission: "あなたの使命は「力と豊かさを正しく使い、世界に還元すること」。お金や地位を求めることは、あなたにとって罪ではなく使命の一部です。ただし、その力をどう使うかが問われています。",
+          shadow: "8の影は「権力への執着」と「カルマ」。物質的な成功を追いすぎて、精神的な豊かさを忘れてしまうことがあります。また、強引な手段は必ずカルマとして返ってきます。",
+          theme: "力と豊かさ。物質世界を制することで、精神的な成熟を得る。"
+        },
+        tama: {
+          essence: "魂ちゃん数秘術では、8は「カルマを清算しながら大きな力を行使する魂」。あなたの魂は過去生で権力や富と深く関わってきました。今世はその経験を生かし、正しい使い方を学んでいます。",
+          gift: "あなたの魂の贈り物は「現実変革の力」。8番が本気になれば、物質世界を根本から変える力を持ちます。リーダーシップだけでなく、「影響力」が最大の才能です。",
+          lesson: "今世の学びは「手放すこと」。コントロールを手放したとき、より大きな力が流れてきます。力を持つことと、力に囚われることは全く別のことです。",
+          past: "前世では王族、将軍、大商人——大きな力を握った魂の可能性が高い。今世はその力を世界の幸福のために使うために生まれてきました。"
+        },
+        love: {
+          style: "恋愛では情熱的で保護者的。愛する人を守り、最高のものを与えたいと思います。ただし、支配的になる傾向も。対等なパートナーシップを意識して。",
+          best: "2・4・6番と強固な関係が生まれます。特に2番はあなたの強さを優しさで包み、バランスをとってくれます。",
+          challenge: "1番との「どちらがリーダーか問題」が起きやすい。5番の自由奔放さに翻弄されることも。",
+          advice: "パートナーを「管理」しようとするより「信頼」することで、愛は格段に深まります。"
+        },
+        career: {
+          talent: "ビジネス、経営、マネジメント、投資で本領発揮。大きなプロジェクトを率いる力があります。",
+          suitable: "経営者、投資家、弁護士、外科医、政治家、エグゼクティブ、プロデューサー",
+          money: "8番は数秘術の中でもっとも財運に恵まれた数字の一つ。ただし、「お金のために人を傷つける」と財運は逆回転します。",
+          timing: "8年目・17年目・26年目に財運と権限が大きく拡大。"
+        }
+      },
+      9: {
+        title: "火星の数字 🌸",
+        symbol: "✿",
+        keywords: ["完成","奉仕","知恵","博愛","解放","芸術","包容力","終わりと始まり"],
+        hazuki: {
+          essence: "あなたは「9」の魂を持つ、宇宙の完成エネルギーです。はづき虹映の数秘術では、9は「すべての数字の集大成」。あなたには、1から8のすべての経験の蒸留として得た深い知恵と、世界への博愛の精神があります。",
+          mission: "あなたの使命は「人類への奉仕と、古いものを手放して新しいサイクルを始めること」。あなたが経験してきたすべての痛みと喜びは、誰かの人生を照らすための光になります。",
+          shadow: "9の影は「殉教者意識」と「手放せなさ」。犠牲を払いすぎて自分を消耗させてしまうことがあります。また、終わりを受け入れるのが苦手で、終わった関係や状況にしがみついてしまうことも。",
+          theme: "完成と奉仕。すべてを経験した魂が、愛として世界に還っていく。"
+        },
+        tama: {
+          essence: "魂ちゃん数秘術では、9は「最も多くの転生経験を持つ古い魂」。あなたは今世が最終章に近い大切な転生です。これまでのすべての人生が、今ここに結晶化されています。",
+          gift: "あなたの魂の贈り物は「宇宙的な慈愛」。国籍、文化、信条を超えて、すべての存在を愛することができる広い心。これは長い魂の旅を経てのみ手に入る、貴重な贈り物です。",
+          lesson: "今世の学びは「手放しの美しさ」。すべてはあなたを通り過ぎていくもの。それを手放せたとき、宇宙はもっと大きな豊かさを送り込んできます。",
+          past: "前世では宗教的指導者、偉大な芸術家、人類に影響を与えた哲学者——時代を超えた魂だったかもしれません。"
+        },
+        love: {
+          style: "恋愛では寛大で包容力があり、どんな相手の欠点も受け入れます。ただし、自己犠牲的になりすぎる傾向があります。「愛しているから我慢する」ではなく「愛しているから正直に伝える」を実践して。",
+          best: "3・6・1番と深い精神的なつながりが生まれます。特に3番の明るさがあなたの心を軽くしてくれます。",
+          challenge: "4番や8番の現実主義的な愛情表現に、愛を感じられないことがあります。でも彼らなりの愛し方があることを理解して。",
+          advice: "「見返りを求めない愛」が9番の理想ですが、それが「自分を消す愛」にならないよう注意。あなた自身の幸せも愛の一部です。"
+        },
+        career: {
+          talent: "芸術・教育・人道支援・スピリチュアルな分野で本領発揮。広い視野と深い知恵で多くの人の道を照らします。",
+          suitable: "芸術家、教師、医師、NGO活動家、宗教家、哲学者、俳優、カウンセラー",
+          money: "お金に執着しないタイプ。でも「与えた分は戻ってくる」という宇宙の法則が最もよく機能するのが9番。",
+          timing: "9年目・18年目・27年目に大きな完成と新しい始まりの転機。"
+        }
+      },
+      11: {
+        title: "マスターナンバー 11 ⚡",
+        symbol: "⚡",
+        keywords: ["霊感","直感","インスピレーション","啓示","理想主義","霊的使命","光の先生","神経質"],
+        hazuki: {
+          essence: "あなたは「11」のマスターナンバーを持つ、特別な魂です。はづき虹映の数秘術では、11は「霊的な使命と直感の数字」。あなたは高い感受性と霊的な感覚を持ち、目に見えない世界からのメッセージを受け取る能力があります。",
+          mission: "あなたの使命は「インスピレーションを世界にもたらすこと」。あなたのアイデア、言葉、創造物には、宇宙からのメッセージが宿っています。それを恐れずに表現することが、あなたの天命です。",
+          shadow: "11の影は「極端な神経質さ」と「理想と現実のギャップに苦しむこと」。高い理想を持つがゆえに、現実のみじめさに打ちのめされやすい。また、感受性が強すぎて、人のエネルギーに影響されすぎてしまうことも。",
+          theme: "霊的な使命。この地上に光と啓発をもたらすために生まれてきた魂。"
+        },
+        tama: {
+          essence: "魂ちゃん数秘術では、11は「2つの1が並ぶ、二重の光の柱」。あなたは霊界と物質界の橋渡しをする特別な使命を持っています。その敏感さは弱さではなく、宇宙のアンテナです。",
+          gift: "あなたの魂の贈り物は「チャネリング能力」。睡眠中のビジョン、突然のひらめき、言葉にならない知覚——これはすべて高次元からのメッセージです。",
+          lesson: "今世の学びは「グラウンディング」。高い次元とつながるためには、まず地に足をつけることが必要。毎日の小さなルーティンが、あなたの霊的な力を安定させます。",
+          past: "前世では予言者、霊媒師、神秘家——見えない世界と人間界の橋渡しをしてきた魂かもしれません。"
+        },
+        love: {
+          style: "恋愛では深く精神的なつながりを求めます。魂レベルでわかり合える相手でないと、孤独を感じてしまいます。理想が高く、現実の相手にがっかりすることも。",
+          best: "2・6・9番と深い魂のつながりが生まれます。精神的な成熟度が高い相手との関係が最もうまくいきます。",
+          challenge: "物質的・現実的な相手との価値観のずれ。「なぜわかってくれないの？」と感じやすいですが、相手の世界観を尊重することが大切です。",
+          advice: "完璧な魂の伴侶を求める前に、今の自分の魂を磨くことに集中して。磨かれた魂は、磨かれた魂を引き寄せます。"
+        },
+        career: {
+          talent: "芸術・スピリチュアル・カウンセリング・インスピレーションを与える仕事で真価を発揮。人を内側から変える力があります。",
+          suitable: "スピリチュアルカウンセラー、アーティスト、詩人、ヒーラー、教師、作家、心理士",
+          money: "物質的な豊かさより使命の充足を優先する傾向。使命に沿った仕事がお金にも結びつくパターン。",
+          timing: "11年目・22年目・33年目に霊的な覚醒と使命への気づきが来る。"
+        }
+      },
+      22: {
+        title: "マスターナンバー 22 🏗️",
+        symbol: "∞",
+        keywords: ["夢の実現","大建築家","グローバル","実践力","ビジョン","リーダー","奉仕","宇宙的"],
+        hazuki: {
+          essence: "あなたは「22」のマスターナンバーを持つ、宇宙の建築家です。はづき虹映の数秘術では、22は「最も強力な実現の力を持つ数字」。11の高い霊的ビジョンを、4の実践力で現実に落とし込む力があります。",
+          mission: "あなたの使命は「人類の未来のための偉大な建造物を作ること」。それは建物でも、組織でも、思想でも構いません。あなたが作るものは、一個人を超えた影響力を持つことになります。",
+          shadow: "22の影は「プレッシャーへの押しつぶされ」と「横暴」。大きな力は大きな責任を伴います。感じているプレッシャーを一人で抱えこまないことが大切。",
+          theme: "夢の現実化。宇宙規模のビジョンを地上に降ろす使命。"
+        },
+        tama: {
+          essence: "魂ちゃん数秘術では、22は「宇宙の設計者の魂」。あなたは天界で描いた青写真を、地上で実現するために生まれてきました。その使命はあなた個人を超えた、時代を変える力を持っています。",
+          gift: "あなたの魂の贈り物は「現実化の最大出力」。想像したことを現実にする力において、22番の右に出る魂はほとんどいません。",
+          lesson: "今世の学びは「人間であることの受容」。宇宙的な使命を持ちながら、人間としての弱さや限界を受け入れること。完璧な神ではなく、不完全な人間として使命を全うすることに意味があります。",
+          past: "前世では偉大な指導者、文明の建設者——歴史に名を残した魂の可能性があります。"
+        },
+        love: {
+          style: "恋愛よりも使命を優先しがちな傾向。でも、真のパートナーシップがあってこそ、22番の力は最大化されます。",
+          best: "4・6・8番との実践的で互いを高め合う関係。パートナーも「共に何かを成し遂げる」姿勢を持った人が理想的。",
+          challenge: "使命への情熱が強すぎて、パートナーへの時間が減ってしまうことも。大切な人との時間は、使命の充電になります。",
+          advice: "あなたのビジョンを理解し、サポートしてくれるパートナーを選ぶことが、人生全体の成功につながります。"
+        },
+        career: {
+          talent: "大規模なプロジェクト、社会変革、組織づくりで天才的な力を発揮。小さな仕事より、スケールの大きい挑戦が向いています。",
+          suitable: "起業家、社会起業家、建築家、政治家、国際的なNGO、プロデューサー、科学者",
+          money: "財運は大きい。ただし、お金のためではなく使命のために動くときに、最大の豊かさが流れてきます。",
+          timing: "22年目・33年目に使命が明確になり大きな実現期が来る。"
+        }
+      },
+      33: {
+        title: "マスターナンバー 33 💫",
+        symbol: "✿✿",
+        keywords: ["癒しの師","無条件の愛","奉仕","啓発","至高の奉仕","キリスト意識","愛の化身"],
+        hazuki: {
+          essence: "あなたは「33」のマスターナンバーを持つ、最高の愛の体現者です。はづき虹映の数秘術では、33は「癒しと愛の最高師匠」の数字。これはもっとも希少で崇高な使命を持つ魂の証です。",
+          mission: "あなたの使命は「無条件の愛で世界を癒すこと」。あなたが存在するだけで、周囲の人の心が癒されます。その愛は特定の人だけでなく、すべての生命に向けられています。",
+          shadow: "33の影は「自己犠牲の極致」。愛と奉仕への強い衝動が、自分を燃やし尽くしてしまうことがあります。自分を愛することなしに、真の愛の師にはなれません。",
+          theme: "至高の奉仕と愛。宇宙的な愛を地上で表現する、選ばれた魂。"
+        },
+        tama: {
+          essence: "魂ちゃん数秘術では、33は「愛そのものが魂となって地上に来た存在」。あなたの魂は、宇宙の愛のエネルギーが人間の形をとったものです。あなたが歩いた後、その場所は少し温かくなります。",
+          gift: "あなたの魂の贈り物は「癒しの愛」。病気を癒し、心を癒し、魂を癒す——その力はあなたが意識しなくても、自然に流れ出ています。",
+          lesson: "今世の学びは「自分への愛」。すべての人を愛せるあなたが、自分自身を同じように愛することができたとき、その愛は宇宙規模に増幅されます。",
+          past: "前世では偉大な聖人、癒し手、スピリチュアルリーダー——歴史を超えて語り継がれる存在だった可能性があります。"
+        },
+        love: {
+          style: "恋愛では無限の愛情と献身。相手のすべてを受け入れる包容力があります。ただし、その深さゆえに傷つきやすい面もあります。",
+          best: "6・9・11番と魂レベルでの深い結合が生まれます。特に11番との関係は宇宙的な使命を共にする絆になります。",
+          challenge: "平凡な愛では物足りなさを感じてしまうことも。でも、日常の小さな愛の積み重ねの中にこそ、宇宙の愛が宿っています。",
+          advice: "世界を愛するためには、まず目の前の一人を深く愛することから。すべての大きな愛は、一つの小さな愛から始まります。"
+        },
+        career: {
+          talent: "癒し、教え、愛を伝えるすべての仕事で最高の力を発揮。世界規模の影響力を持つ可能性があります。",
+          suitable: "ヒーラー、スピリチュアル指導者、世界的な芸術家、人道活動家、教師の教師",
+          money: "お金に対する執着が薄い傾向ですが、使命に沿って動くとき、必要な豊かさは自然に流れてきます。",
+          timing: "33年目に真の使命への覚醒。その後は加速度的に影響力が広がる。"
+        }
+      }
+    };
+
+    // =====================================
+    //  計算ロジック
+    // =====================================
+
+    function reduceDigits(n) {
+      if (n === 11 || n === 22 || n === 33) return n;
+      const s = String(n).split('').reduce((a, c) => a + Number(c), 0);
+      if (s > 9 && s !== 11 && s !== 22 && s !== 33) return reduceDigits(s);
+      return s;
+    }
+
+    function calcLifePath(y, m, d) {
+      // はづき式：年・月・日をそれぞれ合計して、合算
+      const sumY = String(y).split('').reduce((a, c) => a + Number(c), 0);
+      const sumM = m;
+      const sumD = d;
+      const total = sumY + sumM + sumD;
+
+      // まず11,22,33チェック
+      if (total === 11 || total === 22 || total === 33) return total;
+      return reduceDigits(total);
+    }
+
+    function calcSoulNumber(y, m, d) {
+      // 魂ちゃん式：生年月日をすべて足してから約分
+      const digits = `${y}${String(m).padStart(2,'0')}${String(d).padStart(2,'0')}`;
+      const total = digits.split('').reduce((a, c) => a + Number(c), 0);
+      if (total === 11 || total === 22 || total === 33) return total;
+      return reduceDigits(total);
+    }
+
+    function calcDestinyNumber(y, m, d) {
+      // 誕生日の数字：日にちのみ
+      if (d === 11 || d === 22 || d === 33) return d;
+      return reduceDigits(d);
+    }
+
+    // ヘブライ数字変換：A=1, B=2, ..., Z=26
+    function hebrewLetterValue(ch) {
+      const c = ch.toUpperCase().charCodeAt(0);
+      if (c >= 65 && c <= 90) return c - 64; // A=1..Z=26
+      return 0;
+    }
+
+    function calcHebrewNumber(name) {
+      // アルファベット以外は無視、各文字の値の全桁を加算して約分
+      const letters = name.toUpperCase().replace(/[^A-Z]/g, '').split('');
+      if (letters.length === 0) return null;
+      const allDigits = letters
+        .map(ch => hebrewLetterValue(ch))
+        .join('')          // 全値を文字列連結
+        .split('')         // 1桁ずつに分解
+        .reduce((a, c) => a + Number(c), 0);
+      if (allDigits === 11 || allDigits === 22 || allDigits === 33) return allDigits;
+      return reduceDigits(allDigits);
+    }
+
+    function hebrewBreakdown(name) {
+      // 計算過程文字列を生成（例：H=8, A=1, N=14 …）
+      return name.toUpperCase().replace(/[^A-Z]/g, '').split('')
+        .map(ch => `${ch}=${hebrewLetterValue(ch)}`)
+        .join(', ');
+    }
+
+    // =====================================
+    //  UI
+    // =====================================
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + tab).classList.add('active');
+    }
+
+    function divine() {
+      const name = document.getElementById('inp-name').value.trim();
+      const year = parseInt(document.getElementById('inp-year').value);
+      const month = parseInt(document.getElementById('inp-month').value);
+      const day = parseInt(document.getElementById('inp-day').value);
+
+      if (!year || !month || !day || year < 1900 || year > 2100 || month < 1 || month > 12 || day < 1 || day > 31) {
+        alert('正しい生年月日を入力してください');
+        return;
+      }
+
+      const lifePathNum = calcLifePath(year, month, day);
+      const soulNum = calcSoulNumber(year, month, day);
+      const destinyNum = calcDestinyNumber(year, month, day);
+      const hebrewNum = name ? calcHebrewNumber(name) : null;
+
+      const data = NUMEROLOGY[lifePathNum];
+
+      // ヘッダー
+      document.getElementById('res-name').textContent = name ? `${name.toUpperCase()} の鑑定結果` : '鑑定結果';
+      document.getElementById('res-number').textContent = lifePathNum;
+      document.getElementById('res-title').textContent = data.title;
+
+      // サブ数字
+      const subEl = document.getElementById('sub-numbers');
+      const hebrewChip = hebrewNum !== null ? `
+        <div class="sub-number-chip" style="border-color:rgba(212,168,83,0.6); background:rgba(212,168,83,0.15);">
+          <strong>${hebrewNum}</strong>
+          ネームナンバー
+          <div style="font-size:0.7rem; margin-top:4px; color:var(--text-muted); word-break:break-all;">${hebrewBreakdown(name)}</div>
+        </div>` : '';
+      subEl.innerHTML = `
+        ${hebrewChip}
+        <div class="sub-number-chip">
+          <strong>${soulNum}</strong>
+          魂ちゃん式・魂の数字
+        </div>
+        <div class="sub-number-chip">
+          <strong>${destinyNum}</strong>
+          誕生日ナンバー
+        </div>
+        <div class="sub-number-chip">
+          <strong>${lifePathNum}</strong>
+          はづき式・ライフパス
+        </div>
+      `;
+
+      // はづき虹映タブ
+      document.getElementById('tab-hazuki').innerHTML = `
+        <div class="reading-block">
+          <h3>✦ 本質・エッセンス</h3>
+          <p>${data.hazuki.essence}</p>
+        </div>
+        <div class="reading-block">
+          <h3>✦ 魂の使命</h3>
+          <p>${data.hazuki.mission}</p>
+        </div>
+        <div class="reading-block">
+          <h3>✦ 影の部分・課題</h3>
+          <p>${data.hazuki.shadow}</p>
+        </div>
+        <div class="reading-block">
+          <h3>✦ 人生のテーマ</h3>
+          <p>${data.hazuki.theme}</p>
+        </div>
+        <div class="reading-block">
+          <h3>✦ キーワード</h3>
+          <div class="keyword-list">${data.keywords.map(k => `<span class="keyword">${k}</span>`).join('')}</div>
+        </div>
+      `;
+
+      // 魂ちゃんタブ
+      document.getElementById('tab-tama').innerHTML = `
+        <div class="reading-block">
+          <h3>✦ 魂のメッセージ</h3>
+          <p>${data.tama.essence}</p>
+        </div>
+        <div class="reading-block">
+          <h3>✦ 魂の贈り物</h3>
+          <p>${data.tama.gift}</p>
+        </div>
+        <div class="reading-block">
+          <h3>✦ 今世の学び・課題</h3>
+          <p>${data.tama.lesson}</p>
+        </div>
+        <div class="reading-block">
+          <h3>✦ 前世のヒント</h3>
+          <p>${data.tama.past}</p>
+        </div>
+      `;
+
+      // 恋愛タブ
+      document.getElementById('tab-love').innerHTML = `
+        <div class="reading-block">
+          <h3>✦ 恋愛スタイル</h3>
+          <p>${data.love.style}</p>
+        </div>
+        <div class="trait-grid">
+          <div class="trait-card">
+            <div class="trait-label">相性の良い数字</div>
+            <div class="trait-value">${data.love.best}</div>
+          </div>
+          <div class="trait-card">
+            <div class="trait-label">注意が必要な相手</div>
+            <div class="trait-value">${data.love.challenge}</div>
+          </div>
+        </div>
+        <div class="reading-block" style="margin-top: 16px;">
+          <h3>✦ 愛のアドバイス</h3>
+          <p>${data.love.advice}</p>
+        </div>
+      `;
+
+      // 仕事タブ
+      document.getElementById('tab-career').innerHTML = `
+        <div class="reading-block">
+          <h3>✦ 才能・適性</h3>
+          <p>${data.career.talent}</p>
+        </div>
+        <div class="reading-block">
+          <h3>✦ 向いている仕事</h3>
+          <div class="keyword-list">${data.career.suitable.split('、').map(k => `<span class="keyword">${k.trim()}</span>`).join('')}</div>
+        </div>
+        <div class="trait-grid" style="margin-top: 16px;">
+          <div class="trait-card">
+            <div class="trait-label">金運・財運</div>
+            <div class="trait-value">${data.career.money}</div>
+          </div>
+          <div class="trait-card">
+            <div class="trait-label">転機のタイミング</div>
+            <div class="trait-value">${data.career.timing}</div>
+          </div>
+        </div>
+      `;
+
+      // 表示
+      const resultEl = document.getElementById('result');
+      resultEl.style.display = 'none';
+      resultEl.classList.remove('visible');
+      void resultEl.offsetWidth;
+      resultEl.style.display = 'block';
+      resultEl.classList.add('visible');
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // タブをはづきに戻す
+      document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+      document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i === 0));
+    }
+
+    // Enterキー対応
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') divine();
+    });
+  </script>
+</body>
+</html>
